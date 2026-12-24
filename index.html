@@ -445,7 +445,8 @@
 
     function createMannequin(color, heightCm, gender, name, role, isHolder, hSide) {
         const group = new THREE.Group();
-        const h = heightCm * 0.01;
+        // 頭球の上端が入力身長に一致するよう、形・比率そのままで全体を縮小（従来の頭頂は入力身長の1.039倍）
+        const h = heightCm * 0.01 / 1.039;
         const bodyMat = new THREE.MeshPhongMaterial({ color: color, transparent: true, opacity: 0.85 });
         const eyeMat = new THREE.MeshBasicMaterial({ color: 0x222222 });
 
@@ -572,7 +573,7 @@
         }
 
         umbrella = createUmbrella(document.getElementById('colorU').value);
-        const maxHeight = Math.max(hA, hB) * 0.01;
+        const maxHeight = Math.max(hA, hB) * 0.01 / 1.039; // 傘の高さは縮んだ頭に合わせる（傘自体の寸法は固定）
         
         const umbrellaYOffset = 0.18; 
         const umbrellaZOffset = 0.15; 
